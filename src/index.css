@@ -1,0 +1,327 @@
+@import url("https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&f[]=lufga@500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Satoshi", sans-serif;
+  --font-dm-sans: "DM Sans", sans-serif;
+  --font-lufga: "Lufga", sans-serif;
+  --text-md: 1rem;
+  --text-md--line-height: calc(1.5 / 1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-accent: var(--brand-accent);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-surface-card: var(--surface-card);
+  --color-surface-card-border: var(--surface-card-border);
+  --color-surface-pill: var(--surface-pill);
+  --color-surface-footer: var(--surface-footer);
+  --color-watch-intro-bg: var(--watch-intro-bg);
+  --color-watch-intro-bg-hover: var(--watch-intro-bg-hover);
+  --color-skills-pill-bg: var(--skills-pill-bg);
+  --color-skills-pill-text: var(--skills-pill-text);
+  --color-thumbnail-active-border: var(--thumbnail-active-border);
+  --color-tool-tile-bg: var(--tool-tile-bg);
+  --color-pill-border: var(--pill-border);
+
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --text-heading-xs: 1.5rem; /* matches h5 — small page/card titles */
+  --text-heading-sm: 1.875rem; /* auth shell heading */
+  --text-heading-md: 2.25rem; /* decorative stat numerals */
+  --text-heading-lg: 3rem; /* matches h2 — section titles styled outside the h2 tag */
+  --text-heading-xl: 3.75rem; /* large decorative numerals, above h1 */
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #3f3d56;
+  --card: #ffffff;
+  --card-foreground: #3f3d56;
+  --popover: #ffffff;
+  --popover-foreground: #3f3d56;
+  --primary: #2d2a5c;
+  --primary-foreground: #ffffff;
+  --secondary: #f1effb;
+  --secondary-foreground: #2d2a5c;
+  --muted: #f1effb;
+  --muted-foreground: #6b6785;
+  --accent: #f1effb;
+  --accent-foreground: #2d2a5c;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #e7e5f5;
+  --input: #ffffff;
+  --ring: #2d2a5c;
+  --radius: 0.625rem;
+
+  --brand: #2d2a5c;
+  --brand-foreground: #ffffff;
+  --brand-accent: #8b7fe0;
+  --text-primary: #2d2a5c;
+  --text-secondary: #3f3d56;
+  --text-tertiary: #6b6785;
+  --surface-card: #f7f6fc;
+  --surface-card-border: #e7e5f5;
+  --surface-pill: #ded9f8;
+  --surface-footer: #edebfa;
+  --watch-intro-bg: #ae99f95c;
+  --watch-intro-bg-hover: #ae99f98c;
+  --skills-pill-bg: #ebe8ff;
+  --skills-pill-text: #2c294b;
+  --thumbnail-active-border: #b7b7ff;
+  --label-gradient-from: rgba(33, 27, 89, 0.95);
+  --label-gradient-to: rgba(154, 148, 200, 0.95);
+  --hero-gradient-from: rgba(245, 245, 255, 1);
+  --hero-gradient-to: rgba(211, 209, 255, 1);
+  --tool-tile-bg: #ebe8ff;
+  --pill-border: rgba(255, 255, 255, 0.7);
+  --heading-gradient-from: var(--brand);
+  --heading-gradient-to: var(--brand-accent);
+}
+
+/* Dark theme — same variable names, new values. Toggled by the "dark" class
+   on <html> (see src/lib/use-theme.ts); no dark: utility classes needed. */
+:root.dark {
+  color-scheme: dark;
+  --background: #0e0d1f;
+  --foreground: #d4d2ee;
+  --card: #17152b;
+  --card-foreground: #d4d2ee;
+  --popover: #17152b;
+  --popover-foreground: #d4d2ee;
+  --primary: #a99ff0;
+  --primary-foreground: #0e0d1f;
+  --secondary: #221f42;
+  --secondary-foreground: #ece9ff;
+  --muted: #221f42;
+  --muted-foreground: #9e9bc4;
+  --accent: #221f42;
+  --accent-foreground: #ece9ff;
+  --border: #2f2c54;
+  --input: #17152b;
+  --ring: #a99ff0;
+
+  --brand: #6e62d4;
+  --brand-foreground: #ffffff;
+  --brand-accent: #a99ff0;
+  --text-primary: #ece9ff;
+  --text-secondary: #c9c6e6;
+  --text-tertiary: #9e9bc4;
+  --surface-card: #1c1a36;
+  --surface-card-border: #2f2c54;
+  --surface-pill: #34305e;
+  --surface-footer: #12102a;
+  --skills-pill-bg: #2a2650;
+  --skills-pill-text: #ece9ff;
+  --tool-tile-bg: #2a2650;
+  --label-gradient-from: rgba(236, 233, 255, 0.95);
+  --label-gradient-to: rgba(154, 148, 200, 0.95);
+  --heading-gradient-from: #ece9ff;
+  --heading-gradient-to: #a99ff0;
+  --pill-border: rgba(255, 255, 255, 0.12);
+  --hero-gradient-from: #14122b;
+  --hero-gradient-to: #221e4d;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html {
+    @apply font-sans;
+    font-size: 16px;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    color: var(--text-primary);
+  }
+  h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  h2 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  h3 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  h4 {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  h5 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.333;
+  }
+  @media (max-width: 639px) {
+    :root {
+      --text-base: 14px;
+      --text-sm: 14px; /* same floor as text-base so labels/meta text don't sit below body copy on mobile */
+    }
+    h1 {
+      font-size: calc(32 / 15 * 1rem); /* placeholder — see comment above */
+      line-height: 1.2;
+    }
+    h2,
+    h3,
+    h4,
+    h5 {
+      font-size: calc(
+        26 / 15 * 1rem
+      ); /* Figma "heading 26" — 26px/120% on mobile */
+      line-height: 1.2;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@media (max-width: 639px) {
+  .text-heading-xs {
+    font-size: calc(20 / 15 * 1rem);
+  }
+  .text-heading-sm,
+  .text-heading-md,
+  .text-heading-lg,
+  .text-heading-xl {
+    font-size: calc(26 / 15 * 1rem);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 18s linear infinite;
+}
+
+@keyframes btn-shimmer {
+  from {
+    background-position: -150% 0;
+  }
+  to {
+    background-position: 250% 0;
+  }
+}
+.btn-shimmer::after {
+  background-image: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 65%
+  );
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  animation: btn-shimmer 4s ease-in-out infinite;
+}
+.text-gradient {
+  display: inline-block;
+  background-image: linear-gradient(
+    90deg,
+    var(--heading-gradient-from),
+    var(--heading-gradient-to)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Softer dark-to-lavender gradient for small labels (e.g. "Tech Stack:"). */
+.text-gradient-label {
+  display: inline-block;
+  background-image: linear-gradient(
+    90deg,
+    var(--label-gradient-from),
+    var(--label-gradient-to)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Filled variant of the label gradient, for small badges like bullet dots. */
+.bg-gradient-label {
+  background-image: linear-gradient(
+    105deg,
+    var(--label-gradient-from),
+    var(--label-gradient-to)
+  );
+}
+
+.hero-gradient-bg {
+  background-image: linear-gradient(
+    135deg,
+    var(--hero-gradient-from),
+    var(--hero-gradient-to)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-shimmer::after {
+    animation: none;
+    background-image: none;
+  }
+}
